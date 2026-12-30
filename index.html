@@ -244,6 +244,34 @@
             color: #ffffff;
         }
 
+        .done-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            font-weight: 700;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-reset {
+            background: #fff;
+            color: #065f46;
+            border: 1px solid #10b981;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-reset:hover { background: #d1fae5; }
+
         .status-msg { margin-top: 10px; font-size: 0.92rem; color: var(--primary); font-weight: 600; min-height: 22px; }
 
         .features-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; margin-top: 28px; font-weight: 700; color: #374151; font-size: 0.95rem; }
@@ -353,6 +381,11 @@
             <div class="progress-wrap" id="progressWrap">
                 <div class="progress-bar" id="progressBar"></div>
                 <div class="progress-text" id="progressText">0%</div>
+            </div>
+
+            <div class="done-box" id="doneBox">
+                <span>تم بنجاح</span>
+                <button type="button" class="btn-reset" id="resetBtn">اختيار صورة أخرى</button>
             </div>
 
             <div class="status-msg" id="statusMsg"></div>
@@ -499,6 +532,8 @@
         const progressWrap = document.getElementById('progressWrap');
         const progressBar = document.getElementById('progressBar');
         const progressText = document.getElementById('progressText');
+        const doneBox = document.getElementById('doneBox');
+        const resetBtn = document.getElementById('resetBtn');
 
         const dropZone = document.getElementById('dropZone');
         const uploadBtn = document.getElementById('uploadBtn');
@@ -517,12 +552,22 @@
             qualityBox.style.display = cfg.showQuality ? 'block' : 'none';
             convertBtn.textContent = cfg.btnText;
             statusMsg.textContent = '';
+            doneBox.style.display = 'none';
             progressWrap.style.display = 'none';
         }
 
         tabs.forEach(tab => tab.addEventListener('click', () => applyMode(tab.dataset.mode)));
         qualityRange.addEventListener('input', (e) => { qualityValue.textContent = e.target.value + '%'; });
         uploadBtn.addEventListener('click', () => fileInput.click());
+
+        resetBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            selectedFile = null;
+            settingsBox.style.display = 'none';
+            doneBox.style.display = 'none';
+            progressWrap.style.display = 'none';
+            statusMsg.textContent = '';
+        });
 
         dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
         dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
@@ -541,6 +586,7 @@
                 return;
             }
             selectedFile = file;
+            doneBox.style.display = 'none';
             progressWrap.style.display = 'none';
             statusMsg.textContent = '';
 
@@ -569,6 +615,7 @@
 
             try {
                 convertBtn.disabled = true;
+                doneBox.style.display = 'none';
                 progressWrap.style.display = 'block';
                 setProgress(35);
                 statusMsg.textContent = 'جاري التحويل...';
@@ -600,6 +647,7 @@
 
                     setProgress(100);
                     statusMsg.textContent = '';
+                    doneBox.style.display = 'flex';
                     convertBtn.disabled = false;
                 };
 
