@@ -3,18 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="أداة مجانية وسريعة لتحويل الصور من PNG و WebP و GIF إلى صيغة JPG بجودة عالية مباشرة من المتصفح وبدون رفعها لأي سيرفر.">
-    <title>بيكسل كونفرت | تحويل الصور إلى JPG مجاناً أونلاين</title>
-    
-    <!-- خط تجوال العربي من جوجل -->
+    <meta name="description" content="أداة مجانية وسريعة لتحويل وضغط الصور (JPG, PNG, WebP) مباشرة من المتصفح بدون رفعها لأي سيرفر.">
+    <title>بيكسل كونفرت | تحويل وضغط الصور مجاناً أونلاين</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-    <!-- 
-    =========================================
-    هنا تضع كود التحقق الخاص بجوجل أدسنس (AdSense)
-    =========================================
+    <!-- كود التحقق الخاص بجوجل أدسنس (AdSense)
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
     -->
 
@@ -22,7 +18,6 @@
         :root {
             --primary: #1a56db;
             --primary-hover: #1e429f;
-            --secondary: #f0f5ff;
             --text-main: #1f2937;
             --text-muted: #6b7280;
             --bg-body: #f9fafb;
@@ -37,13 +32,18 @@
             font-family: 'Tajawal', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-body);
             color: var(--text-main);
             line-height: 1.6;
+            overflow-x: hidden;
+            touch-action: pan-y;
         }
 
-        /* الهيدر العلوي */
         header {
             background: #ffffff;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
@@ -55,7 +55,7 @@
         .nav-container {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 15px 20px;
+            padding: 14px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -67,20 +67,20 @@
             gap: 10px;
             text-decoration: none;
             color: var(--primary);
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
         }
 
         .logo-icon {
             background: var(--primary);
             color: #fff;
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
         }
 
         .nav-links {
@@ -92,19 +92,18 @@
             text-decoration: none;
             color: var(--text-main);
             font-weight: 500;
-            transition: color 0.2s;
         }
 
         .nav-links a:hover {
             color: var(--primary);
         }
 
-        /* شريط التبويبات */
         .tabs-bar {
             background: #fff;
             border-top: 1px solid #f1f5f9;
             border-bottom: 1px solid #e2e8f0;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             white-space: nowrap;
         }
 
@@ -112,18 +111,20 @@
             max-width: 1100px;
             margin: 0 auto;
             display: flex;
-            gap: 25px;
+            gap: 22px;
             padding: 0 20px;
         }
 
         .tab-item {
-            padding: 12px 5px;
+            background: none;
+            border: none;
+            padding: 12px 4px;
             color: var(--text-muted);
-            text-decoration: none;
             font-weight: 700;
             font-size: 0.95rem;
             border-bottom: 3px solid transparent;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .tab-item.active {
@@ -131,15 +132,14 @@
             border-bottom-color: var(--primary);
         }
 
-        /* القسم الرئيسي (Hero) */
         .hero-section {
             background: linear-gradient(180deg, #e8f0fe 0%, #f9fafb 100%);
-            padding: 40px 20px 30px;
+            padding: 36px 20px 28px;
             text-align: center;
         }
 
         .hero-section h1 {
-            font-size: 2.2rem;
+            font-size: 2.1rem;
             font-weight: 800;
             margin-bottom: 10px;
             color: #111827;
@@ -147,25 +147,23 @@
 
         .hero-section p {
             color: var(--text-muted);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             max-width: 600px;
-            margin: 0 auto 30px;
+            margin: 0 auto 26px;
         }
 
-        /* مربع رفع الصور */
         .upload-container {
             max-width: 700px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.9);
             border: 2px dashed var(--border-dashed);
             border-radius: 16px;
-            padding: 40px 20px;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
+            padding: 34px 20px;
+            transition: border-color 0.2s, background 0.2s;
+            touch-action: pan-y;
         }
 
-        .upload-container:hover, .upload-container.dragover {
+        .upload-container.dragover {
             border-color: var(--primary);
             background: #f0f5ff;
         }
@@ -174,27 +172,26 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 25px;
+            gap: 14px;
+            margin-bottom: 22px;
         }
 
         .file-badge {
             background: #fff;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
-            padding: 15px 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            padding: 12px 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             font-weight: 800;
-            font-size: 1rem;
-            position: relative;
         }
 
-        .file-badge.png { color: #374151; }
-        .file-badge.jpg { color: var(--primary); }
+        .file-badge.target {
+            color: var(--primary);
+        }
 
         .arrow-icon {
             color: var(--primary);
-            font-size: 1.8rem;
+            font-size: 1.7rem;
             font-weight: bold;
         }
 
@@ -202,25 +199,23 @@
             background: var(--primary);
             color: #fff;
             border: none;
-            padding: 14px 35px;
-            font-size: 1.15rem;
+            padding: 14px 32px;
+            font-size: 1.1rem;
             font-weight: 700;
             border-radius: 10px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 14px rgba(26, 86, 219, 0.3);
-            transition: background 0.2s, transform 0.1s;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(26, 86, 219, 0.28);
         }
 
         .btn-upload:hover {
             background: var(--primary-hover);
-            transform: translateY(-2px);
         }
 
         .upload-hint {
-            margin-top: 15px;
+            margin-top: 14px;
             font-size: 0.9rem;
             color: var(--text-muted);
         }
@@ -229,13 +224,12 @@
             display: none;
         }
 
-        /* خيارات الجودة والتحويل (تظهر بعد اختيار الصورة) */
         .settings-box {
             display: none;
             max-width: 700px;
             margin: 20px auto 0;
             background: #fff;
-            padding: 25px;
+            padding: 22px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             text-align: right;
@@ -244,25 +238,25 @@
         .preview-row {
             display: flex;
             align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            padding-bottom: 20px;
+            gap: 16px;
+            margin-bottom: 18px;
+            padding-bottom: 16px;
             border-bottom: 1px solid #f1f5f9;
         }
 
         .preview-img {
-            width: 90px;
-            height: 90px;
+            width: 84px;
+            height: 84px;
             object-fit: cover;
             border-radius: 8px;
             border: 1px solid #e2e8f0;
+            flex-shrink: 0;
         }
 
         .file-info h4 {
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-            word-break: break-all;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+            word-break: break-word;
         }
 
         .file-info span {
@@ -271,7 +265,7 @@
         }
 
         .quality-control {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .quality-control label {
@@ -292,33 +286,29 @@
             color: #fff;
             border: none;
             padding: 14px;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             font-weight: 700;
             border-radius: 10px;
             cursor: pointer;
-            transition: opacity 0.2s;
         }
 
-        .btn-convert:hover {
-            opacity: 0.9;
+        .status-msg {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            min-height: 22px;
         }
 
-        /* شارات المميزات */
         .features-strip {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 25px;
-            margin-top: 30px;
+            gap: 22px;
+            margin-top: 28px;
             font-weight: 700;
             color: #374151;
             font-size: 0.95rem;
-        }
-
-        .feature-badge {
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
         .check-circle {
@@ -331,12 +321,12 @@
             align-items: center;
             justify-content: center;
             font-size: 12px;
+            margin-left: 5px;
         }
 
-        /* مساحة الإعلانات (AdSense) */
         .ad-container {
             max-width: 970px;
-            margin: 30px auto;
+            margin: 26px auto;
             padding: 10px;
             text-align: center;
             background: #ffffff;
@@ -360,11 +350,10 @@
             font-size: 0.9rem;
         }
 
-        /* قسم المقال والمحتوى (مهم جداً للقبول في أدسنس) */
         .content-section {
             max-width: 900px;
-            margin: 40px auto;
-            padding: 30px 25px;
+            margin: 26px auto;
+            padding: 26px 22px;
             background: #fff;
             border-radius: 12px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.03);
@@ -372,49 +361,20 @@
 
         .content-section h2 {
             color: var(--primary);
-            margin-bottom: 15px;
-            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-size: 1.4rem;
         }
 
         .content-section p {
-            margin-bottom: 15px;
             color: #4b5563;
         }
 
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 25px;
-        }
-
-        .step-card {
-            background: var(--bg-body);
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .step-num {
-            background: var(--primary);
-            color: #fff;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        /* الفوتر */
         footer {
             background: #1f2937;
             color: #d1d5db;
-            padding: 35px 20px;
+            padding: 30px 20px;
             text-align: center;
-            margin-top: 50px;
+            margin-top: 40px;
         }
 
         .footer-links {
@@ -422,7 +382,7 @@
             justify-content: center;
             gap: 20px;
             flex-wrap: wrap;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .footer-links a {
@@ -431,24 +391,17 @@
             font-size: 0.9rem;
         }
 
-        .footer-links a:hover {
-            color: #fff;
-        }
-
-        /* توافق الجوال */
         @media (max-width: 600px) {
-            .hero-section h1 { font-size: 1.7rem; }
+            .hero-section h1 { font-size: 1.65rem; }
             .nav-links { display: none; }
-            .upload-container { padding: 30px 15px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- الهيدر -->
     <header>
         <div class="nav-container">
-            <a href="#" class="logo">
+            <a href="#tool" class="logo">
                 <div class="logo-icon">P</div>
                 <span>بيكسل كونفرت</span>
             </a>
@@ -456,40 +409,37 @@
                 <a href="#tool">المحول</a>
                 <a href="#how-to">طريقة الاستخدام</a>
                 <a href="#privacy">الخصوصية</a>
-                <a href="#about">من نحن</a>
             </nav>
         </div>
         <div class="tabs-bar">
-            <div class="tabs-container">
-                <a class="tab-item active">تحويل إلى JPG</a>
-                <a class="tab-item" onclick="alert('يمكنك إضافة صفحات أخرى بنفس الكود مثل PNG أو WebP!')">تحويل إلى PNG</a>
-                <a class="tab-item" onclick="alert('أداة ضغط الصور ستكون متاحة قريباً!')">ضغط الصور</a>
+            <div class="tabs-container" id="tabsContainer">
+                <button type="button" class="tab-item active" data-mode="jpg">تحويل إلى JPG</button>
+                <button type="button" class="tab-item" data-mode="png">تحويل إلى PNG</button>
+                <button type="button" class="tab-item" data-mode="webp">تحويل إلى WebP</button>
+                <button type="button" class="tab-item" data-mode="compress">ضغط الصور</button>
             </div>
         </div>
     </header>
 
-    <!-- القسم الرئيسي -->
     <main class="hero-section" id="tool">
-        <h1>تحويل إلى JPG</h1>
-        <p>حوّل صورك من PNG أو WebP أو GIF إلى صيغة JPG مجاناً وبأعلى جودة مباشرة من متصفحك.</p>
+        <h1 id="toolTitle">تحويل إلى JPG</h1>
+        <p id="toolDesc">حوّل صورك من PNG أو WebP أو GIF إلى صيغة JPG مجاناً مباشرة من متصفحك.</p>
 
-        <!-- مربع الرفع -->
         <div class="upload-container" id="dropZone">
             <div class="upload-illustration">
-                <div class="file-badge png">PNG / WebP</div>
+                <div class="file-badge">صورة</div>
                 <div class="arrow-icon">←</div>
-                <div class="file-badge jpg">JPG</div>
+                <div class="file-badge target" id="targetBadge">JPG</div>
             </div>
-            
-            <button type="button" class="btn-upload" onclick="document.getElementById('fileInput').click()">
+
+            <button type="button" class="btn-upload" id="uploadBtn">
                 <span>⬆ ارفع ملفك</span>
             </button>
             <input type="file" id="fileInput" accept="image/*">
-            
+
             <p class="upload-hint">أو اسحب الصورة وأفلتها هنا</p>
         </div>
 
-        <!-- إعدادات التحويل والتحميل (مخفية افتراضياً) -->
         <div class="settings-box" id="settingsBox">
             <div class="preview-row">
                 <img id="previewImg" class="preview-img" src="" alt="معاينة الصورة">
@@ -499,105 +449,139 @@
                 </div>
             </div>
 
-            <div class="quality-control">
+            <div class="quality-control" id="qualityBox">
                 <label for="qualityRange">
-                    <span>جودة الصورة (JPG)</span>
-                    <span id="qualityValue">90%</span>
+                    <span>الجودة</span>
+                    <span id="qualityValue">85%</span>
                 </label>
-                <input type="range" id="qualityRange" min="10" max="100" value="90">
+                <input type="range" id="qualityRange" min="10" max="100" value="85">
             </div>
 
             <button type="button" class="btn-convert" id="convertBtn">
-                ⬇ تحويل وتحميل الصورة بصيغة JPG
+                ⬇ تحويل وتحميل الصورة
             </button>
+            <div class="status-msg" id="statusMsg"></div>
         </div>
 
-        <!-- شارات المميزات -->
         <div class="features-strip">
-            <div class="feature-badge"><span class="check-circle">✓</span> مجاني 100%</div>
-            <div class="feature-badge"><span class="check-circle">✓</span> بدون تثبيت</div>
-            <div class="feature-badge"><span class="check-circle">✓</span> آمن وخاص (يعمل داخل جهازك)</div>
+            <div><span class="check-circle">✓</span>مجاني 100%</div>
+            <div><span class="check-circle">✓</span>بدون تثبيت</div>
+            <div><span class="check-circle">✓</span>يعمل داخل جهازك</div>
         </div>
     </main>
 
-    <!-- مساحة إعلان جوجل أدسنس 1 -->
     <div class="ad-container">
         <span class="ad-label">إعلان</span>
-        <div class="ad-placeholder">
-            <!-- استبدل هذا النص بكود وحدة إعلانات AdSense -->
-            مساحة إعلانية متجاوبة (Google AdSense)
-        </div>
+        <div class="ad-placeholder">مساحة إعلانية متجاوبة (Google AdSense)</div>
     </div>
 
-    <!-- محتوى نصي مفيد للزوار ولمحركات البحث (SEO) ولقبول أدسنس -->
     <section class="content-section" id="how-to">
-        <h2>كيفية تحويل الصور إلى صيغة JPG مجاناً؟</h2>
-        <p>تعد صيغة <strong>JPG</strong> من أكثر صيغ الصور انتشاراً على الإنترنت لأنها تجمع بين الجودة العالية والحجم الصغير، مما يجعلها مثالية للمواقع الإلكترونية ووسائل التواصل الاجتماعي.</p>
-        
-        <div class="steps-grid">
-            <div class="step-card">
-                <div class="step-num">1</div>
-                <h3>اختر الصورة</h3>
-                <p>اضغط على زر "ارفع ملفك" أو قم بسحب الصورة وإفلاتها في المربع المخصص.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">2</div>
-                <h3>اضبط الجودة</h3>
-                <p>يمكنك التحكم في نسبة وضوح وحجم الصورة قبل التحميل بسهولة.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-num">3</div>
-                <h3>حمّل النتيجة</h3>
-                <p>اضغط على زر التحويل ليتم تنزيل صورتك بصيغة JPG فوراً على جهازك.</p>
-            </div>
-        </div>
+        <h2>طريقة الاستخدام</h2>
+        <p>اختر الأداة المطلوبة من الشريط العلوي (JPG، PNG، WebP، أو ضغط الصور)، ثم ارفع الصورة وحدد الجودة واضغط على زر التحميل.</p>
     </section>
 
     <section class="content-section" id="privacy">
-        <h2>لماذا موقع بيكسل كونفرت آمن تماماً؟</h2>
-        <p>على عكس المواقع التقليدية التي ترفع صورك إلى خوادم خارجية لمعالجتها، تعتمد أداتنا على تقنية المعالجة المحلية داخل المتصفح. هذا يعني أن صورك الشخصية أو مستنداتك لا تغادر جهازك أبداً، مما يضمن لك خصوصية 100% وسرعة فائقة في التحويل.</p>
+        <h2>الخصوصية</h2>
+        <p>تتم معالجة الصور محلياً داخل متصفحك ولا يتم رفعها إلى أي خادم خارجي.</p>
     </section>
 
-    <!-- مساحة إعلان جوجل أدسنس 2 -->
-    <div class="ad-container">
-        <span class="ad-label">إعلان</span>
-        <div class="ad-placeholder">
-            <!-- استبدل هذا النص بكود وحدة إعلانات AdSense -->
-            مساحة إعلانية سفلية (Google AdSense)
-        </div>
-    </div>
-
-    <!-- الفوتر -->
-    <footer id="about">
+    <footer>
         <div class="footer-links">
             <a href="#privacy">سياسة الخصوصية</a>
-            <a href="#">اتفاقية الاستخدام</a>
-            <a href="mailto:your-email@example.com">تواصل معنا</a>
+            <a href="#how-to">طريقة الاستخدام</a>
         </div>
-        <p>© 2026 جميع الحقوق محفوظة لموقع بيكسل كونفرت</p>
+        <p>© 2026 بيكسل كونفرت</p>
     </footer>
 
-    <!-- كود الجافاسكربت لتحويل الصور داخل المتصفح -->
     <script>
+        const modes = {
+            jpg: {
+                title: 'تحويل إلى JPG',
+                desc: 'حوّل صورك من PNG أو WebP أو GIF إلى صيغة JPG مجاناً مباشرة من متصفحك.',
+                badge: 'JPG',
+                mime: 'image/jpeg',
+                ext: 'jpg',
+                showQuality: true,
+                fillWhite: true,
+                btnText: '⬇ تحويل وتحميل بصيغة JPG'
+            },
+            png: {
+                title: 'تحويل إلى PNG',
+                desc: 'حوّل صورك إلى صيغة PNG مع الحفاظ على الوضوح والشفافية.',
+                badge: 'PNG',
+                mime: 'image/png',
+                ext: 'png',
+                showQuality: false,
+                fillWhite: false,
+                btnText: '⬇ تحويل وتحميل بصيغة PNG'
+            },
+            webp: {
+                title: 'تحويل إلى WebP',
+                desc: 'حوّل صورك إلى صيغة WebP الحديثة لتقليل الحجم مع جودة ممتازة.',
+                badge: 'WEBP',
+                mime: 'image/webp',
+                ext: 'webp',
+                showQuality: true,
+                fillWhite: false,
+                btnText: '⬇ تحويل وتحميل بصيغة WebP'
+            },
+            compress: {
+                title: 'ضغط الصور',
+                desc: 'قلّل حجم الصورة مع الحفاظ على نفس الصيغة قدر الإمكان.',
+                badge: 'ضغط',
+                mime: null,
+                ext: null,
+                showQuality: true,
+                fillWhite: false,
+                btnText: '⬇ ضغط وتحميل الصورة'
+            }
+        };
+
+        let currentMode = 'jpg';
+        let selectedFile = null;
+        let originalImage = new Image();
+
+        const tabs = document.querySelectorAll('.tab-item');
+        const toolTitle = document.getElementById('toolTitle');
+        const toolDesc = document.getElementById('toolDesc');
+        const targetBadge = document.getElementById('targetBadge');
+        const qualityBox = document.getElementById('qualityBox');
+        const qualityRange = document.getElementById('qualityRange');
+        const qualityValue = document.getElementById('qualityValue');
+        const convertBtn = document.getElementById('convertBtn');
+        const statusMsg = document.getElementById('statusMsg');
+
         const dropZone = document.getElementById('dropZone');
+        const uploadBtn = document.getElementById('uploadBtn');
         const fileInput = document.getElementById('fileInput');
         const settingsBox = document.getElementById('settingsBox');
         const previewImg = document.getElementById('previewImg');
         const fileName = document.getElementById('fileName');
         const fileSize = document.getElementById('fileSize');
-        const qualityRange = document.getElementById('qualityRange');
-        const qualityValue = document.getElementById('qualityValue');
-        const convertBtn = document.getElementById('convertBtn');
 
-        let selectedFile = null;
-        let originalImage = new Image();
+        function applyMode(modeKey) {
+            currentMode = modeKey;
+            const cfg = modes[modeKey];
 
-        // تحديث رقم الجودة
+            tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === modeKey));
+            toolTitle.textContent = cfg.title;
+            toolDesc.textContent = cfg.desc;
+            targetBadge.textContent = cfg.badge;
+            qualityBox.style.display = cfg.showQuality ? 'block' : 'none';
+            convertBtn.textContent = cfg.btnText;
+            statusMsg.textContent = '';
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => applyMode(tab.dataset.mode));
+        });
+
         qualityRange.addEventListener('input', (e) => {
             qualityValue.textContent = e.target.value + '%';
         });
 
-        // أحداث السحب والإفلات
+        uploadBtn.addEventListener('click', () => fileInput.click());
+
         dropZone.addEventListener('dragover', (e) => {
             e.preventDefault();
             dropZone.classList.add('dragover');
@@ -610,66 +594,79 @@
         dropZone.addEventListener('drop', (e) => {
             e.preventDefault();
             dropZone.classList.remove('dragover');
-            if (e.dataTransfer.files.length > 0) {
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
                 handleFile(e.dataTransfer.files[0]);
             }
         });
 
         fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) {
+            if (e.target.files && e.target.files.length > 0) {
                 handleFile(e.target.files[0]);
             }
         });
 
         function handleFile(file) {
             if (!file.type.startsWith('image/')) {
-                alert('يرجى اختيار ملف صورة صالح!');
+                statusMsg.textContent = 'يرجى اختيار ملف صورة صالح.';
                 return;
             }
             selectedFile = file;
             fileName.textContent = file.name;
             fileSize.textContent = 'الحجم الأصلي: ' + (file.size / 1024).toFixed(1) + ' KB';
+            statusMsg.textContent = '';
 
             const reader = new FileReader();
             reader.onload = (e) => {
                 previewImg.src = e.target.result;
+                originalImage = new Image();
+                originalImage.onload = () => {
+                    settingsBox.style.display = 'block';
+                };
                 originalImage.src = e.target.result;
-                settingsBox.style.display = 'block';
-                settingsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             };
             reader.readAsDataURL(file);
         }
 
-        // عملية التحويل إلى JPG عبر Canvas
         convertBtn.addEventListener('click', () => {
-            if (!originalImage.src) return;
+            if (!selectedFile || !originalImage.naturalWidth) {
+                statusMsg.textContent = 'اختر صورة أولاً.';
+                return;
+            }
 
+            const cfg = modes[currentMode];
             const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-
             canvas.width = originalImage.naturalWidth;
             canvas.height = originalImage.naturalHeight;
 
-            // ملء الخلفية باللون الأبيض (مهم للصور الشفافة PNG قبل تحويلها إلى JPG)
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // رسم الصورة
+            const ctx = canvas.getContext('2d');
+            if (cfg.fillWhite) {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
             ctx.drawImage(originalImage, 0, 0);
 
-            // استخراج الصورة بصيغة JPG بالجودة المختارة
-            const quality = parseInt(qualityRange.value) / 100;
-            const jpgDataUrl = canvas.toDataURL('image/jpeg', quality);
+            const mime = cfg.mime || (selectedFile.type === 'image/png' ? 'image/jpeg' : selectedFile.type);
+            const ext = cfg.ext || (mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg');
+            const quality = parseInt(qualityRange.value, 10) / 100;
 
-            // إنشاء رابط تحميل وتنفيذه تلقائياً
-            const downloadLink = document.createElement('a');
-            const cleanName = selectedFile.name.replace(/\.[^/.]+$/, "");
-            downloadLink.download = `${cleanName}-converted.jpg`;
-            downloadLink.href = jpgDataUrl;
-            document.body.appendChild(downloadLink);
-            downloadLink.click();
-            document.body.removeChild(downloadLink);
+            const dataUrl = mime === 'image/png'
+                ? canvas.toDataURL('image/png')
+                : canvas.toDataURL(mime, quality);
+
+            const cleanName = selectedFile.name.replace(/\.[^/.]+$/, '');
+            const suffix = currentMode === 'compress' ? 'compressed' : ext;
+
+            const a = document.createElement('a');
+            a.download = `${cleanName}-${suffix}.${ext}`;
+            a.href = dataUrl;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            statusMsg.textContent = 'تم التحويل وبدء التحميل.';
         });
+
+        applyMode('jpg');
     </script>
 </body>
 </html>
