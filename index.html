@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="أداة مجانية وسريعة لتحويل وضغط الصور (JPG, PNG, WebP) مباشرة من المتصفح وبدون رفعها لأي سيرفر.">
-    <title>بيكسل كونفرت | تحويل وضغط الصور مجاناً أونلاين</title>
+    <meta name="description" content="أداة مجانية وسريعة لتحويل الصور بين PNG و JPG و WebP مباشرة من المتصفح وبدون رفعها لأي سيرفر.">
+    <title>بيكسل كونفرت | تحويل الصور (PNG إلى JPG، WebP، PNG) مجاناً</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,7 +85,6 @@
         .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; }
         .nav-links a:hover { color: var(--primary); }
 
-        /* شريط التبويبات: العنوان ثابت على اليمين والأزرار تتحرك بجانبه */
         .tabs-bar {
             background: #fff;
             border-top: 1px solid #f1f5f9;
@@ -127,9 +126,7 @@
             flex: 1;
         }
 
-        .tabs-scroll::-webkit-scrollbar {
-            display: none;
-        }
+        .tabs-scroll::-webkit-scrollbar { display: none; }
 
         .tab-item {
             background: none;
@@ -215,6 +212,59 @@
         .quality-control input[type="range"] { width: 100%; accent-color: var(--primary); }
 
         .btn-convert { width: 100%; background: var(--success); color: #fff; border: none; padding: 14px; font-size: 1.08rem; font-weight: 700; border-radius: 10px; cursor: pointer; }
+        .btn-convert:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        .progress-wrap {
+            display: none;
+            margin-top: 14px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 28px;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.15s ease;
+        }
+
+        .progress-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        .done-box {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            font-weight: 700;
+        }
+
+        .done-actions { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .btn-reset {
+            background: #fff;
+            color: #065f46;
+            border: 1px solid #10b981;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         .status-msg { margin-top: 10px; font-size: 0.92rem; color: var(--primary); font-weight: 600; min-height: 22px; }
 
         .features-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; margin-top: 28px; font-weight: 700; color: #374151; font-size: 0.95rem; }
@@ -264,22 +314,22 @@
             <div class="tabs-wrapper">
                 <span class="fixed-tab">تحويل الصورة</span>
                 <div class="tabs-scroll" id="tabsContainer">
-                    <button type="button" class="tab-item active" data-mode="jpg">إلى JPG</button>
-                    <button type="button" class="tab-item" data-mode="png">إلى PNG</button>
-                    <button type="button" class="tab-item" data-mode="webp">إلى WebP</button>
-                    <button type="button" class="tab-item" data-mode="compress">ضغط الصور</button>
+                    <button type="button" class="tab-item active" data-mode="png-to-jpg">PNG إلى JPG</button>
+                    <button type="button" class="tab-item" data-mode="webp-to-jpg">WebP إلى JPG</button>
+                    <button type="button" class="tab-item" data-mode="jpg-to-png">JPG إلى PNG</button>
+                    <button type="button" class="tab-item" data-mode="jpg-to-webp">JPG إلى WebP</button>
                 </div>
             </div>
         </div>
     </header>
 
     <main class="hero-section" id="tool">
-        <h1 id="toolTitle">تحويل إلى JPG</h1>
-        <p id="toolDesc">حوّل صورك من PNG أو WebP أو GIF إلى صيغة JPG مجاناً مباشرة من متصفحك.</p>
+        <h1 id="toolTitle">تحويل PNG إلى JPG</h1>
+        <p id="toolDesc">حوّل صورك من PNG إلى صيغة JPG مجاناً مباشرة من متصفحك.</p>
 
         <div class="upload-container" id="dropZone">
             <div class="upload-illustration">
-                <div class="file-badge">صورة</div>
+                <div class="file-badge" id="sourceBadge">PNG</div>
                 <div class="arrow-icon">←</div>
                 <div class="file-badge target" id="targetBadge">JPG</div>
             </div>
@@ -304,14 +354,27 @@
             <div class="quality-control" id="qualityBox">
                 <label for="qualityRange">
                     <span>الجودة</span>
-                    <span id="qualityValue">85%</span>
+                    <span id="qualityValue">90%</span>
                 </label>
-                <input type="range" id="qualityRange" min="10" max="100" value="85">
+                <input type="range" id="qualityRange" min="15" max="100" value="90">
             </div>
 
             <button type="button" class="btn-convert" id="convertBtn">
                 ⬇ تحويل وتحميل بصيغة JPG
             </button>
+
+            <div class="progress-wrap" id="progressWrap">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="progress-text" id="progressText">0%</div>
+            </div>
+
+            <div class="done-box" id="doneBox">
+                <div id="doneText">تم التحويل وبدء التحميل بنجاح.</div>
+                <div class="done-actions">
+                    <button type="button" class="btn-reset" id="resetBtn">اختيار صورة أخرى</button>
+                </div>
+            </div>
+
             <div class="status-msg" id="statusMsg"></div>
         </div>
 
@@ -328,13 +391,13 @@
     </div>
 
     <section class="content-section" id="how-to">
-        <h2>كيفية تحويل الصور إلى صيغة JPG مجاناً؟</h2>
-        <p>تُعد صيغة JPG من أكثر الصيغ انتشاراً لمشاركة الصور وتقليل حجمها مع الحفاظ على وضوح جيد.</p>
+        <h2>كيفية تحويل الصور مجاناً؟</h2>
+        <p>اختر مسار التحويل المطلوب (مثل PNG إلى JPG أو JPG إلى PNG أو WebP) ثم ارفع الصورة وحمّلها فوراً.</p>
         <div class="steps-grid">
             <div class="step-card">
                 <div class="step-num">1</div>
-                <h3>اختر الأداة</h3>
-                <p>تبقى «تحويل الصورة» ثابتة وبجانبها اختر JPG أو PNG أو WebP أو ضغط الصور.</p>
+                <h3>اختر التحويل</h3>
+                <p>تبقى «تحويل الصورة» ثابتة وبجانبها اختر PNG إلى JPG أو غيرها.</p>
             </div>
             <div class="step-card">
                 <div class="step-num">2</div>
@@ -344,7 +407,7 @@
             <div class="step-card">
                 <div class="step-num">3</div>
                 <h3>حمّل النتيجة</h3>
-                <p>اضبط الجودة واضغط على زر التحميل.</p>
+                <p>اضغط على زر التحويل وتابع العداد حتى الإتمام.</p>
             </div>
         </div>
     </section>
@@ -370,25 +433,73 @@
 
     <script>
         const modes = {
-            jpg: { title: 'تحويل إلى JPG', desc: 'حوّل صورك إلى صيغة JPG مجاناً مباشرة من متصفحك.', badge: 'JPG', mime: 'image/jpeg', ext: 'jpg', showQuality: true, fillWhite: true, btnText: '⬇ تحويل وتحميل بصيغة JPG' },
-            png: { title: 'تحويل إلى PNG', desc: 'حوّل صورك إلى صيغة PNG مع الحفاظ على الشفافية.', badge: 'PNG', mime: 'image/png', ext: 'png', showQuality: false, fillWhite: false, btnText: '⬇ تحويل وتحميل بصيغة PNG' },
-            webp: { title: 'تحويل إلى WebP', desc: 'حوّل صورك إلى صيغة WebP لتقليل الحجم.', badge: 'WEBP', mime: 'image/webp', ext: 'webp', showQuality: true, fillWhite: false, btnText: '⬇ تحويل وتحميل بصيغة WebP' },
-            compress: { title: 'ضغط الصور', desc: 'قلّل حجم الصورة مع الحفاظ على صيغتها.', badge: 'ضغط', mime: null, ext: null, showQuality: true, fillWhite: false, btnText: '⬇ ضغط وتحميل الصورة' }
+            'png-to-jpg': {
+                title: 'تحويل PNG إلى JPG',
+                desc: 'حوّل صورك من PNG إلى صيغة JPG مجاناً مباشرة من متصفحك.',
+                fromBadge: 'PNG',
+                toBadge: 'JPG',
+                mime: 'image/jpeg',
+                ext: 'jpg',
+                showQuality: true,
+                fillWhite: true,
+                btnText: '⬇ تحويل وتحميل بصيغة JPG'
+            },
+            'webp-to-jpg': {
+                title: 'تحويل WebP إلى JPG',
+                desc: 'حوّل صورك من WebP إلى صيغة JPG لتسهيل فتحها ومشاركتها.',
+                fromBadge: 'WEBP',
+                toBadge: 'JPG',
+                mime: 'image/jpeg',
+                ext: 'jpg',
+                showQuality: true,
+                fillWhite: true,
+                btnText: '⬇ تحويل وتحميل بصيغة JPG'
+            },
+            'jpg-to-png': {
+                title: 'تحويل JPG إلى PNG',
+                desc: 'حوّل صورك من JPG إلى صيغة PNG عالية الوضوح.',
+                fromBadge: 'JPG',
+                toBadge: 'PNG',
+                mime: 'image/png',
+                ext: 'png',
+                showQuality: false,
+                fillWhite: false,
+                btnText: '⬇ تحويل وتحميل بصيغة PNG'
+            },
+            'jpg-to-webp': {
+                title: 'تحويل JPG إلى WebP',
+                desc: 'حوّل صورك من JPG إلى صيغة WebP الحديثة.',
+                fromBadge: 'JPG',
+                toBadge: 'WEBP',
+                mime: 'image/webp',
+                ext: 'webp',
+                showQuality: true,
+                fillWhite: false,
+                btnText: '⬇ تحويل وتحميل بصيغة WebP'
+            }
         };
 
-        let currentMode = 'jpg';
+        let currentMode = 'png-to-jpg';
         let selectedFile = null;
         let originalImage = new Image();
 
         const tabs = document.querySelectorAll('.tab-item');
         const toolTitle = document.getElementById('toolTitle');
         const toolDesc = document.getElementById('toolDesc');
+        const sourceBadge = document.getElementById('sourceBadge');
         const targetBadge = document.getElementById('targetBadge');
         const qualityBox = document.getElementById('qualityBox');
         const qualityRange = document.getElementById('qualityRange');
         const qualityValue = document.getElementById('qualityValue');
         const convertBtn = document.getElementById('convertBtn');
         const statusMsg = document.getElementById('statusMsg');
+
+        const progressWrap = document.getElementById('progressWrap');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const doneBox = document.getElementById('doneBox');
+        const doneText = document.getElementById('doneText');
+        const resetBtn = document.getElementById('resetBtn');
 
         const dropZone = document.getElementById('dropZone');
         const uploadBtn = document.getElementById('uploadBtn');
@@ -405,15 +516,27 @@
             tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === modeKey));
             toolTitle.textContent = cfg.title;
             toolDesc.textContent = cfg.desc;
-            targetBadge.textContent = cfg.badge;
+            sourceBadge.textContent = cfg.fromBadge;
+            targetBadge.textContent = cfg.toBadge;
             qualityBox.style.display = cfg.showQuality ? 'block' : 'none';
             convertBtn.textContent = cfg.btnText;
             statusMsg.textContent = '';
+            doneBox.style.display = 'none';
+            progressWrap.style.display = 'none';
         }
 
         tabs.forEach(tab => tab.addEventListener('click', () => applyMode(tab.dataset.mode)));
         qualityRange.addEventListener('input', (e) => { qualityValue.textContent = e.target.value + '%'; });
         uploadBtn.addEventListener('click', () => fileInput.click());
+
+        resetBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            selectedFile = null;
+            settingsBox.style.display = 'none';
+            doneBox.style.display = 'none';
+            progressWrap.style.display = 'none';
+            statusMsg.textContent = '';
+        });
 
         dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
         dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
@@ -434,6 +557,9 @@
             selectedFile = file;
             fileName.textContent = file.name;
             fileSize.textContent = 'الحجم الأصلي: ' + (file.size / 1024).toFixed(1) + ' KB';
+            doneBox.style.display = 'none';
+            progressWrap.style.display = 'none';
+            statusMsg.textContent = '';
 
             const reader = new FileReader();
             reader.onload = (e) => {
@@ -445,12 +571,37 @@
             reader.readAsDataURL(file);
         }
 
-        convertBtn.addEventListener('click', () => {
+        function animateProgress(targetPercent) {
+            return new Promise(resolve => {
+                let current = parseInt(progressBar.style.width, 10) || 0;
+                const timer = setInterval(() => {
+                    current += 7;
+                    if (current >= targetPercent) {
+                        current = targetPercent;
+                        clearInterval(timer);
+                        resolve();
+                    }
+                    progressBar.style.width = current + '%';
+                    progressText.textContent = current + '%';
+                }, 35);
+            });
+        }
+
+        convertBtn.addEventListener('click', async () => {
             const cfg = modes[currentMode];
             if (!selectedFile || !originalImage.naturalWidth) {
                 statusMsg.textContent = 'اختر صورة أولاً.';
                 return;
             }
+
+            convertBtn.disabled = true;
+            doneBox.style.display = 'none';
+            progressWrap.style.display = 'block';
+            progressBar.style.width = '0%';
+            progressText.textContent = '0%';
+            statusMsg.textContent = 'جاري التحويل...';
+
+            await animateProgress(55);
 
             const canvas = document.createElement('canvas');
             canvas.width = originalImage.naturalWidth;
@@ -463,25 +614,39 @@
             }
             ctx.drawImage(originalImage, 0, 0);
 
-            const mime = cfg.mime || (selectedFile.type === 'image/png' ? 'image/jpeg' : selectedFile.type);
-            const ext = cfg.ext || (mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg');
             const quality = parseInt(qualityRange.value, 10) / 100;
 
-            const dataUrl = mime === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL(mime, quality);
-            const cleanName = selectedFile.name.replace(/\.[^/.]+$/, '');
-            const suffix = currentMode === 'compress' ? 'compressed' : ext;
+            canvas.toBlob(async (blob) => {
+                if (!blob) {
+                    statusMsg.textContent = 'تعذر إنشاء الملف.';
+                    convertBtn.disabled = false;
+                    return;
+                }
 
-            const a = document.createElement('a');
-            a.download = `${cleanName}-${suffix}.${ext}`;
-            a.href = dataUrl;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+                await animateProgress(100);
 
-            statusMsg.textContent = 'تم التحويل وبدء التحميل.';
+                const cleanName = selectedFile.name.replace(/\.[^/.]+$/, '');
+                const outName = `${cleanName}-converted.${cfg.ext}`;
+
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = outName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+                const newKB = (blob.size / 1024).toFixed(1);
+                statusMsg.textContent = '';
+                doneBox.style.display = 'block';
+                doneText.textContent = `اكتمل التحويل وبدء التحميل: ${outName} — الحجم: ${newKB} KB`;
+
+                convertBtn.disabled = false;
+            }, cfg.mime, cfg.mime === 'image/png' ? undefined : quality);
         });
 
-        applyMode('jpg');
+        applyMode('png-to-jpg');
     </script>
 </body>
 </html>
