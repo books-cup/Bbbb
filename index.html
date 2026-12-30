@@ -85,40 +85,59 @@
         .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; }
         .nav-links a:hover { color: var(--primary); }
 
+        /* شريط التبويبات: العنوان ثابت على اليمين والأزرار تتحرك بجانبه */
         .tabs-bar {
             background: #fff;
             border-top: 1px solid #f1f5f9;
             border-bottom: 1px solid #e2e8f0;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            white-space: nowrap;
         }
 
-        .tabs-container {
+        .tabs-wrapper {
             max-width: 1100px;
             margin: 0 auto;
             display: flex;
-            gap: 20px;
-            padding: 0 20px;
             align-items: center;
+            padding: 0 12px;
         }
 
         .fixed-tab {
+            position: sticky;
+            right: 0;
+            z-index: 2;
+            background: #fff;
             color: var(--primary);
             font-weight: 800;
-            font-size: 0.95rem;
-            padding: 12px 6px;
+            font-size: 0.92rem;
+            padding: 12px 10px 12px 12px;
             border-bottom: 3px solid var(--primary);
+            border-left: 1px solid #e5e7eb;
+            white-space: nowrap;
             flex-shrink: 0;
+        }
+
+        .tabs-scroll {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 0 12px;
+            white-space: nowrap;
+            scrollbar-width: none;
+            flex: 1;
+        }
+
+        .tabs-scroll::-webkit-scrollbar {
+            display: none;
         }
 
         .tab-item {
             background: none;
             border: none;
-            padding: 12px 4px;
+            padding: 12px 6px;
             color: var(--text-muted);
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             border-bottom: 3px solid transparent;
             cursor: pointer;
             flex-shrink: 0;
@@ -220,6 +239,9 @@
         @media (max-width: 600px) {
             .hero-section h1 { font-size: 1.65rem; }
             .nav-links { display: none; }
+            .fixed-tab { font-size: 0.85rem; padding: 12px 8px; }
+            .tabs-scroll { gap: 8px; padding: 0 8px; }
+            .tab-item { font-size: 0.84rem; padding: 12px 4px; }
         }
     </style>
 </head>
@@ -239,12 +261,14 @@
             </nav>
         </div>
         <div class="tabs-bar">
-            <div class="tabs-container" id="tabsContainer">
+            <div class="tabs-wrapper">
                 <span class="fixed-tab">تحويل الصورة</span>
-                <button type="button" class="tab-item active" data-mode="jpg">إلى JPG</button>
-                <button type="button" class="tab-item" data-mode="png">إلى PNG</button>
-                <button type="button" class="tab-item" data-mode="webp">إلى WebP</button>
-                <button type="button" class="tab-item" data-mode="compress">ضغط الصور</button>
+                <div class="tabs-scroll" id="tabsContainer">
+                    <button type="button" class="tab-item active" data-mode="jpg">إلى JPG</button>
+                    <button type="button" class="tab-item" data-mode="png">إلى PNG</button>
+                    <button type="button" class="tab-item" data-mode="webp">إلى WebP</button>
+                    <button type="button" class="tab-item" data-mode="compress">ضغط الصور</button>
+                </div>
             </div>
         </div>
     </header>
