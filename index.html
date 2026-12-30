@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="أداة مجانية وسريعة لتحويل الصور بين PNG و JPG و WebP مباشرة من المتصفح وبدون رفعها لأي سيرفر.">
-    <title>بيكسل كونفرت | تحويل الصور (PNG إلى JPG، WebP، PNG) مجاناً</title>
+    <meta name="description" content="أداة مجانية وسريعة لتحويل الصور إلى JPG و PNG و WebP مباشرة من المتصفح وبدون رفعها لأي سيرفر.">
+    <title>بيكسل كونفرت | تحويل الصور مجاناً أونلاين</title>
+
+    <!-- أيقونة الموقع -->
+    <link rel="icon" type="image/png" href="fas.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,16 +72,12 @@
             font-weight: 800;
         }
 
-        .logo-icon {
-            background: var(--primary);
-            color: #fff;
+        .logo-img {
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.15rem;
+            object-fit: cover;
+            border: 1px solid #e5e7eb;
         }
 
         .nav-links { display: flex; gap: 20px; }
@@ -117,7 +116,7 @@
         .tabs-scroll {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             padding: 0 12px;
@@ -167,10 +166,37 @@
 
         .upload-container.dragover { border-color: var(--primary); background: #f0f5ff; }
 
-        .upload-illustration { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 22px; }
-        .file-badge { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); font-weight: 800; }
+        .upload-illustration {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .hero-preview-img {
+            max-width: 240px;
+            width: 100%;
+            max-height: 150px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #fff;
+            padding: 6px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .badges-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .file-badge { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); font-weight: 800; }
         .file-badge.target { color: var(--primary); }
-        .arrow-icon { color: var(--primary); font-size: 1.7rem; font-weight: bold; }
+        .arrow-icon { color: var(--primary); font-size: 1.6rem; font-weight: bold; }
 
         .btn-upload {
             background: var(--primary);
@@ -282,6 +308,17 @@
         .step-card { background: var(--bg-body); padding: 18px; border-radius: 10px; text-align: center; }
         .step-num { background: var(--primary); color: #fff; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 8px; }
 
+        .compare-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+        .compare-table th, .compare-table td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: right; }
+        .compare-table th { background: #f0f5ff; color: var(--primary); font-weight: 800; }
+
+        .faq-item { border-bottom: 1px solid #f1f5f9; padding: 12px 0; }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item h3 { font-size: 1.05rem; color: #111827; margin-bottom: 6px; }
+
+        .tips-list { padding-right: 20px; color: #4b5563; }
+        .tips-list li { margin-bottom: 8px; }
+
         footer { background: #1f2937; color: #d1d5db; padding: 32px 20px; text-align: center; margin-top: 40px; }
         .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
         .footer-links a { color: #9ca3af; text-decoration: none; font-size: 0.9rem; }
@@ -290,8 +327,9 @@
             .hero-section h1 { font-size: 1.65rem; }
             .nav-links { display: none; }
             .fixed-tab { font-size: 0.85rem; padding: 12px 8px; }
-            .tabs-scroll { gap: 8px; padding: 0 8px; }
-            .tab-item { font-size: 0.84rem; padding: 12px 4px; }
+            .tabs-scroll { gap: 10px; padding: 0 8px; }
+            .tab-item { font-size: 0.86rem; padding: 12px 4px; }
+            .compare-table { font-size: 0.85rem; }
         }
     </style>
 </head>
@@ -300,38 +338,41 @@
     <header>
         <div class="nav-container">
             <a href="#tool" class="logo">
-                <div class="logo-icon">P</div>
+                <img src="fas.png" alt="أيقونة بيكسل كونفرت" class="logo-img">
                 <span>بيكسل كونفرت</span>
             </a>
             <nav class="nav-links">
                 <a href="#tool">المحول</a>
                 <a href="#how-to">طريقة الاستخدام</a>
+                <a href="#compare">مقارنة الصيغ</a>
+                <a href="#faq">الأسئلة الشائعة</a>
                 <a href="#privacy">الخصوصية</a>
-                <a href="#about">من نحن</a>
             </nav>
         </div>
         <div class="tabs-bar">
             <div class="tabs-wrapper">
                 <span class="fixed-tab">تحويل الصورة</span>
                 <div class="tabs-scroll" id="tabsContainer">
-                    <button type="button" class="tab-item active" data-mode="png-to-jpg">PNG إلى JPG</button>
-                    <button type="button" class="tab-item" data-mode="webp-to-jpg">WebP إلى JPG</button>
-                    <button type="button" class="tab-item" data-mode="jpg-to-png">JPG إلى PNG</button>
-                    <button type="button" class="tab-item" data-mode="jpg-to-webp">JPG إلى WebP</button>
+                    <button type="button" class="tab-item active" data-mode="jpg">إلى JPG</button>
+                    <button type="button" class="tab-item" data-mode="png">إلى PNG</button>
+                    <button type="button" class="tab-item" data-mode="webp">إلى WebP</button>
                 </div>
             </div>
         </div>
     </header>
 
     <main class="hero-section" id="tool">
-        <h1 id="toolTitle">تحويل PNG إلى JPG</h1>
-        <p id="toolDesc">حوّل صورك من PNG إلى صيغة JPG مجاناً مباشرة من متصفحك.</p>
+        <h1 id="toolTitle">تحويل إلى JPG</h1>
+        <p id="toolDesc">حوّل صورك من PNG أو WebP أو GIF إلى صيغة JPG مجاناً مباشرة من متصفحك.</p>
 
         <div class="upload-container" id="dropZone">
             <div class="upload-illustration">
-                <div class="file-badge" id="sourceBadge">PNG</div>
-                <div class="arrow-icon">←</div>
-                <div class="file-badge target" id="targetBadge">JPG</div>
+                <img src="img.png" alt="صورة معاينة تحويل الصور" class="hero-preview-img">
+                <div class="badges-row">
+                    <div class="file-badge">صورة</div>
+                    <div class="arrow-icon">←</div>
+                    <div class="file-badge target" id="targetBadge">JPG</div>
+                </div>
             </div>
 
             <button type="button" class="btn-upload" id="uploadBtn">
@@ -354,9 +395,9 @@
             <div class="quality-control" id="qualityBox">
                 <label for="qualityRange">
                     <span>الجودة</span>
-                    <span id="qualityValue">90%</span>
+                    <span id="qualityValue">85%</span>
                 </label>
-                <input type="range" id="qualityRange" min="15" max="100" value="90">
+                <input type="range" id="qualityRange" min="15" max="100" value="85">
             </div>
 
             <button type="button" class="btn-convert" id="convertBtn">
@@ -391,13 +432,13 @@
     </div>
 
     <section class="content-section" id="how-to">
-        <h2>كيفية تحويل الصور مجاناً؟</h2>
-        <p>اختر مسار التحويل المطلوب (مثل PNG إلى JPG أو JPG إلى PNG أو WebP) ثم ارفع الصورة وحمّلها فوراً.</p>
+        <h2>كيفية تحويل الصور إلى صيغة JPG مجاناً؟</h2>
+        <p>تُعد صيغة JPG من أكثر الصيغ انتشاراً لمشاركة الصور وتقليل حجمها مع الحفاظ على وضوح جيد.</p>
         <div class="steps-grid">
             <div class="step-card">
                 <div class="step-num">1</div>
-                <h3>اختر التحويل</h3>
-                <p>تبقى «تحويل الصورة» ثابتة وبجانبها اختر PNG إلى JPG أو غيرها.</p>
+                <h3>اختر الصيغة</h3>
+                <p>تبقى «تحويل الصورة» ثابتة وبجانبها اختر JPG أو PNG أو WebP.</p>
             </div>
             <div class="step-card">
                 <div class="step-num">2</div>
@@ -409,6 +450,69 @@
                 <h3>حمّل النتيجة</h3>
                 <p>اضغط على زر التحويل وتابع العداد حتى الإتمام.</p>
             </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="compare">
+        <h2>مقارنة سريعة بين الصيغ (JPG vs PNG vs WebP)</h2>
+        <p>اختيار الصيغة المناسبة يعتمد على مكان استخدام الصورة وحجمها المطلوب:</p>
+        <div style="overflow-x:auto;">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>الصيغة</th>
+                        <th>الشفافية</th>
+                        <th>الحجم</th>
+                        <th>متى تستخدمها؟</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>JPG</strong></td>
+                        <td>لا يدعم</td>
+                        <td>صغير إلى متوسط</td>
+                        <td>الصور الفوتوغرافية، السوشيال ميديا، والمرفقات السريعة.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PNG</strong></td>
+                        <td>يدعم</td>
+                        <td>أكبر غالباً</td>
+                        <td>الشعارات، الأيقونات، والرسوم التي تحتاج خلفية شفافة.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WebP</strong></td>
+                        <td>يدعم</td>
+                        <td>صغير جداً</td>
+                        <td>مواقع الويب لتسريع التحميل مع الحفاظ على جودة جيدة.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="content-section" id="tips">
+        <h2>نصائح لتقليل حجم الصور بدون فقدان الوضوح</h2>
+        <ul class="tips-list">
+            <li>ابدأ بجودة بين <strong>80% و85%</strong> عند التحويل إلى JPG أو WebP؛ غالباً لا يلاحظ الفرق بالعين لكن الحجم يقل بشكل واضح.</li>
+            <li>لا تحفظ صورة JPG عدة مرات متتالية؛ حوّل من النسخة الأصلية (PNG أو أصل الكاميرا) إن أمكن.</li>
+            <li>استخدم <strong>WebP</strong> للمواقع الإلكترونية، و<strong>PNG</strong> فقط عندما تحتاج خلفية شفافة.</li>
+            <li>قلّل أبعاد الصورة (الطول والعرض) إذا كانت أكبر من شاشة العرض المطلوبة.</li>
+        </ul>
+    </section>
+
+    <section class="content-section" id="faq">
+        <h2>الأسئلة الشائعة (FAQ)</h2>
+        <div class="faq-item">
+            <h3>هل الصور تُرفع إلى سيرفر؟</h3>
+            <p>لا، تتم المعالجة محلياً داخل متصفحك، لذلك لا تُرفع صورك إلى خوادم خارجية.</p>
+        </div>
+        <div class="faq-item">
+            <h3>ليش JPG ما يحفظ الشفافية؟</h3>
+            <p>صيغة JPG لا تدعم قناة الشفافية (Alpha Channel) تقنياً، لذلك يقوم الموقع بملء الخلفية الشفافة باللون الأبيض تلقائياً عند التحويل إلى JPG.</p>
+        </div>
+        <div class="faq-item">
+            <h3>شنو أقصى حجم للصورة؟</h3>
+            <p>لا يوجد حد ثابت من الموقع، لكن الحد العملي يعتمد على ذاكرة جهازك والمتصفح؛ الصور ذات الأبعاد الضخمة جداً قد تبطئ المعالجة على بعض الهواتف.</p>
         </div>
     </section>
 
@@ -425,6 +529,7 @@
     <footer id="about">
         <div class="footer-links">
             <a href="#privacy">سياسة الخصوصية</a>
+            <a href="#faq">الأسئلة الشائعة</a>
             <a href="#how-to">طريقة الاستخدام</a>
             <a href="mailto:your-email@example.com">تواصل معنا</a>
         </div>
@@ -433,60 +538,18 @@
 
     <script>
         const modes = {
-            'png-to-jpg': {
-                title: 'تحويل PNG إلى JPG',
-                desc: 'حوّل صورك من PNG إلى صيغة JPG مجاناً مباشرة من متصفحك.',
-                fromBadge: 'PNG',
-                toBadge: 'JPG',
-                mime: 'image/jpeg',
-                ext: 'jpg',
-                showQuality: true,
-                fillWhite: true,
-                btnText: '⬇ تحويل وتحميل بصيغة JPG'
-            },
-            'webp-to-jpg': {
-                title: 'تحويل WebP إلى JPG',
-                desc: 'حوّل صورك من WebP إلى صيغة JPG لتسهيل فتحها ومشاركتها.',
-                fromBadge: 'WEBP',
-                toBadge: 'JPG',
-                mime: 'image/jpeg',
-                ext: 'jpg',
-                showQuality: true,
-                fillWhite: true,
-                btnText: '⬇ تحويل وتحميل بصيغة JPG'
-            },
-            'jpg-to-png': {
-                title: 'تحويل JPG إلى PNG',
-                desc: 'حوّل صورك من JPG إلى صيغة PNG عالية الوضوح.',
-                fromBadge: 'JPG',
-                toBadge: 'PNG',
-                mime: 'image/png',
-                ext: 'png',
-                showQuality: false,
-                fillWhite: false,
-                btnText: '⬇ تحويل وتحميل بصيغة PNG'
-            },
-            'jpg-to-webp': {
-                title: 'تحويل JPG إلى WebP',
-                desc: 'حوّل صورك من JPG إلى صيغة WebP الحديثة.',
-                fromBadge: 'JPG',
-                toBadge: 'WEBP',
-                mime: 'image/webp',
-                ext: 'webp',
-                showQuality: true,
-                fillWhite: false,
-                btnText: '⬇ تحويل وتحميل بصيغة WebP'
-            }
+            jpg: { title: 'تحويل إلى JPG', desc: 'حوّل صورك من PNG أو WebP أو GIF إلى صيغة JPG مجاناً مباشرة من متصفحك.', badge: 'JPG', mime: 'image/jpeg', ext: 'jpg', showQuality: true, fillWhite: true, btnText: '⬇ تحويل وتحميل بصيغة JPG' },
+            png: { title: 'تحويل إلى PNG', desc: 'حوّل صورك إلى صيغة PNG مع الحفاظ على الشفافية.', badge: 'PNG', mime: 'image/png', ext: 'png', showQuality: false, fillWhite: false, btnText: '⬇ تحويل وتحميل بصيغة PNG' },
+            webp: { title: 'تحويل إلى WebP', desc: 'حوّل صورك إلى صيغة WebP لتقليل الحجم.', badge: 'WEBP', mime: 'image/webp', ext: 'webp', showQuality: true, fillWhite: false, btnText: '⬇ تحويل وتحميل بصيغة WebP' }
         };
 
-        let currentMode = 'png-to-jpg';
+        let currentMode = 'jpg';
         let selectedFile = null;
         let originalImage = new Image();
 
         const tabs = document.querySelectorAll('.tab-item');
         const toolTitle = document.getElementById('toolTitle');
         const toolDesc = document.getElementById('toolDesc');
-        const sourceBadge = document.getElementById('sourceBadge');
         const targetBadge = document.getElementById('targetBadge');
         const qualityBox = document.getElementById('qualityBox');
         const qualityRange = document.getElementById('qualityRange');
@@ -516,8 +579,7 @@
             tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === modeKey));
             toolTitle.textContent = cfg.title;
             toolDesc.textContent = cfg.desc;
-            sourceBadge.textContent = cfg.fromBadge;
-            targetBadge.textContent = cfg.toBadge;
+            targetBadge.textContent = cfg.badge;
             qualityBox.style.display = cfg.showQuality ? 'block' : 'none';
             convertBtn.textContent = cfg.btnText;
             statusMsg.textContent = '';
@@ -646,7 +708,7 @@
             }, cfg.mime, cfg.mime === 'image/png' ? undefined : quality);
         });
 
-        applyMode('png-to-jpg');
+        applyMode('jpg');
     </script>
 </body>
 </html>
