@@ -6,8 +6,10 @@
     <meta name="description" content="أداة مجانية وسريعة لتحويل الصور إلى JPG و PNG و WebP مباشرة من المتصفح وبدون رفعها لأي سيرفر.">
     <title>بيكسل كونفرت | تحويل الصور مجاناً أونلاين</title>
 
-    <!-- أيقونة الموقع -->
-    <link rel="icon" type="image/png" href="fas.png">
+    <!-- أيقونة الموقع لبحث جوجل والمتصفح (Favicon) -->
+    <link rel="icon" type="image/png" sizes="48x48" href="fas.png">
+    <link rel="shortcut icon" href="fas.png">
+    <link rel="apple-touch-icon" href="fas.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,12 +74,16 @@
             font-weight: 800;
         }
 
-        .logo-img {
+        .logo-icon {
+            background: var(--primary);
+            color: #fff;
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            object-fit: cover;
-            border: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
         }
 
         .nav-links { display: flex; gap: 20px; }
@@ -166,37 +172,10 @@
 
         .upload-container.dragover { border-color: var(--primary); background: #f0f5ff; }
 
-        .upload-illustration {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 22px;
-        }
-
-        .hero-preview-img {
-            max-width: 240px;
-            width: 100%;
-            max-height: 150px;
-            object-fit: contain;
-            border-radius: 12px;
-            background: #fff;
-            padding: 6px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        .badges-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .file-badge { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); font-weight: 800; }
+        .upload-illustration { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 22px; }
+        .file-badge { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); font-weight: 800; }
         .file-badge.target { color: var(--primary); }
-        .arrow-icon { color: var(--primary); font-size: 1.6rem; font-weight: bold; }
+        .arrow-icon { color: var(--primary); font-size: 1.7rem; font-weight: bold; }
 
         .btn-upload {
             background: var(--primary);
@@ -338,7 +317,7 @@
     <header>
         <div class="nav-container">
             <a href="#tool" class="logo">
-                <img src="fas.png" alt="أيقونة بيكسل كونفرت" class="logo-img">
+                <div class="logo-icon">P</div>
                 <span>بيكسل كونفرت</span>
             </a>
             <nav class="nav-links">
@@ -367,12 +346,9 @@
 
         <div class="upload-container" id="dropZone">
             <div class="upload-illustration">
-                <img src="img.png" alt="صورة معاينة تحويل الصور" class="hero-preview-img">
-                <div class="badges-row">
-                    <div class="file-badge">صورة</div>
-                    <div class="arrow-icon">←</div>
-                    <div class="file-badge target" id="targetBadge">JPG</div>
-                </div>
+                <div class="file-badge">صورة</div>
+                <div class="arrow-icon">←</div>
+                <div class="file-badge target" id="targetBadge">JPG</div>
             </div>
 
             <button type="button" class="btn-upload" id="uploadBtn">
@@ -628,84 +604,86 @@
                 previewImg.src = e.target.result;
                 originalImage = new Image();
                 originalImage.onload = () => { settingsBox.style.display = 'block'; };
+                originalImage.onerror = () => { statusMsg.textContent = 'تعذر قراءة الصورة.'; };
                 originalImage.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
-        function animateProgress(targetPercent) {
-            return new Promise(resolve => {
-                let current = parseInt(progressBar.style.width, 10) || 0;
-                const timer = setInterval(() => {
-                    current += 7;
-                    if (current >= targetPercent) {
-                        current = targetPercent;
-                        clearInterval(timer);
-                        resolve();
-                    }
-                    progressBar.style.width = current + '%';
-                    progressText.textContent = current + '%';
-                }, 35);
-            });
+        function setProgress(percent) {
+            progressBar.style.width = percent + '%';
+            progressText.textContent = percent + '%';
         }
 
-        convertBtn.addEventListener('click', async () => {
+        convertBtn.addEventListener('click', () => {
             const cfg = modes[currentMode];
             if (!selectedFile || !originalImage.naturalWidth) {
                 statusMsg.textContent = 'اختر صورة أولاً.';
                 return;
             }
 
-            convertBtn.disabled = true;
-            doneBox.style.display = 'none';
-            progressWrap.style.display = 'block';
-            progressBar.style.width = '0%';
-            progressText.textContent = '0%';
-            statusMsg.textContent = 'جاري التحويل...';
+            try {
+                convertBtn.disabled = true;
+                doneBox.style.display = 'none';
+                progressWrap.style.display = 'block';
+                setProgress(35);
+                statusMsg.textContent = 'جاري التحويل...';
 
-            await animateProgress(55);
+                const canvas = document.createElement('canvas');
+                canvas.width = originalImage.naturalWidth;
+                canvas.height = originalImage.naturalHeight;
 
-            const canvas = document.createElement('canvas');
-            canvas.width = originalImage.naturalWidth;
-            canvas.height = originalImage.naturalHeight;
-
-            const ctx = canvas.getContext('2d');
-            if (cfg.fillWhite) {
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-            }
-            ctx.drawImage(originalImage, 0, 0);
-
-            const quality = parseInt(qualityRange.value, 10) / 100;
-
-            canvas.toBlob(async (blob) => {
-                if (!blob) {
-                    statusMsg.textContent = 'تعذر إنشاء الملف.';
-                    convertBtn.disabled = false;
-                    return;
+                const ctx = canvas.getContext('2d');
+                if (cfg.fillWhite) {
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
                 }
+                ctx.drawImage(originalImage, 0, 0);
+                setProgress(75);
 
-                await animateProgress(100);
-
+                const quality = parseInt(qualityRange.value, 10) / 100;
                 const cleanName = selectedFile.name.replace(/\.[^/.]+$/, '');
                 const outName = `${cleanName}-converted.${cfg.ext}`;
 
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = outName;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                const finishDownload = (href, sizeBytes, revokeUrl) => {
+                    const a = document.createElement('a');
+                    a.href = href;
+                    a.download = outName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    if (revokeUrl) setTimeout(() => URL.revokeObjectURL(href), 1500);
 
-                const newKB = (blob.size / 1024).toFixed(1);
-                statusMsg.textContent = '';
-                doneBox.style.display = 'block';
-                doneText.textContent = `اكتمل التحويل وبدء التحميل: ${outName} — الحجم: ${newKB} KB`;
+                    setProgress(100);
+                    const newKB = sizeBytes ? (sizeBytes / 1024).toFixed(1) + ' KB' : 'جاهز';
+                    statusMsg.textContent = '';
+                    doneBox.style.display = 'block';
+                    doneText.textContent = `اكتمل التحويل وبدء التحميل: ${outName} — الحجم: ${newKB}`;
+                    convertBtn.disabled = false;
+                };
 
+                if (canvas.toBlob) {
+                    canvas.toBlob((blob) => {
+                        if (!blob) {
+                            const dataUrl = cfg.mime === 'image/png'
+                                ? canvas.toDataURL('image/png')
+                                : canvas.toDataURL(cfg.mime, quality);
+                            finishDownload(dataUrl, 0, false);
+                            return;
+                        }
+                        const url = URL.createObjectURL(blob);
+                        finishDownload(url, blob.size, true);
+                    }, cfg.mime, cfg.mime === 'image/png' ? undefined : quality);
+                } else {
+                    const dataUrl = cfg.mime === 'image/png'
+                        ? canvas.toDataURL('image/png')
+                        : canvas.toDataURL(cfg.mime, quality);
+                    finishDownload(dataUrl, 0, false);
+                }
+            } catch (err) {
+                statusMsg.textContent = 'حدث خطأ أثناء التحويل؛ جرّب صورة أخرى.';
                 convertBtn.disabled = false;
-            }, cfg.mime, cfg.mime === 'image/png' ? undefined : quality);
+            }
         });
 
         applyMode('jpg');
