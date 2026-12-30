@@ -8,6 +8,9 @@
   <meta name="keywords" content="تحويل الصور, تحويل أونلاين, تحويل إلى JPG, تحويل إلى PNG, تحويل إلى WebP, محول صور مجاني">
   <link rel="canonical" href="https://tahwil.online/">
 
+  <!-- أيقونة موقع تحويل أونلاين مدمجة مباشرة (لا تحتاج رفع ملف صورة) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231a56db'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial, sans-serif' font-size='38' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3ET%3C/text%3E%3Cpath d='M42 18l6 6-6 6' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
   <!-- Open Graph / المشاركة على السوشال ميديا -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tahwil.online/">
@@ -50,7 +53,6 @@
       flex-direction: column;
     }
 
-    /* الهيدر */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -103,7 +105,6 @@
       border-radius: 999px;
     }
 
-    /* المحتوى الرئيسي */
     main {
       flex: 1;
       padding: 40px 0 60px;
@@ -126,7 +127,6 @@
       font-size: 1.02rem;
     }
 
-    /* بطاقة الأداة */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -170,7 +170,6 @@
       display: none;
     }
 
-    /* خيارات التحويل */
     .controls {
       display: none;
       margin-top: 24px;
@@ -297,7 +296,6 @@
       background: #cbd5e1;
     }
 
-    /* المزايا */
     .features {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -330,7 +328,6 @@
       color: var(--muted);
     }
 
-    /* التذييل */
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -524,7 +521,6 @@
       canvas.height = currentImage.height;
       const ctx = canvas.getContext('2d');
 
-      // خلفية بيضاء عند التحويل إلى JPG حتى لا تظهر الشفافية باللون الأسود
       if (mime === 'image/jpeg') {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
