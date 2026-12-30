@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="أداة مجانية وسريعة لتحويل وضغط الصور (JPG, PNG, WebP) مباشرة من المتصفح بدون رفعها لأي سيرفر.">
+    <meta name="description" content="أداة مجانية وسريعة لتحويل وضغط الصور (JPG, PNG, WebP) مباشرة من المتصفح وبدون رفعها لأي سيرفر.">
     <title>بيكسل كونفرت | تحويل وضغط الصور مجاناً أونلاين</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,9 +32,7 @@
             font-family: 'Tajawal', sans-serif;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             background-color: var(--bg-body);
@@ -83,20 +81,9 @@
             font-size: 1.15rem;
         }
 
-        .nav-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-main);
-            font-weight: 500;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; }
+        .nav-links a:hover { color: var(--primary); }
 
         .tabs-bar {
             background: #fff;
@@ -111,8 +98,18 @@
             max-width: 1100px;
             margin: 0 auto;
             display: flex;
-            gap: 22px;
+            gap: 20px;
             padding: 0 20px;
+            align-items: center;
+        }
+
+        .fixed-tab {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 12px 6px;
+            border-bottom: 3px solid var(--primary);
+            flex-shrink: 0;
         }
 
         .tab-item {
@@ -138,24 +135,13 @@
             text-align: center;
         }
 
-        .hero-section h1 {
-            font-size: 2.1rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-            color: #111827;
-        }
-
-        .hero-section p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 600px;
-            margin: 0 auto 26px;
-        }
+        .hero-section h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 10px; color: #111827; }
+        .hero-section p { color: var(--text-muted); font-size: 1.05rem; max-width: 650px; margin: 0 auto 24px; }
 
         .upload-container {
             max-width: 700px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             border: 2px dashed var(--border-dashed);
             border-radius: 16px;
             padding: 34px 20px;
@@ -163,37 +149,12 @@
             touch-action: pan-y;
         }
 
-        .upload-container.dragover {
-            border-color: var(--primary);
-            background: #f0f5ff;
-        }
+        .upload-container.dragover { border-color: var(--primary); background: #f0f5ff; }
 
-        .upload-illustration {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 22px;
-        }
-
-        .file-badge {
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 12px 18px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            font-weight: 800;
-        }
-
-        .file-badge.target {
-            color: var(--primary);
-        }
-
-        .arrow-icon {
-            color: var(--primary);
-            font-size: 1.7rem;
-            font-weight: bold;
-        }
+        .upload-illustration { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 22px; }
+        .file-badge { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); font-weight: 800; }
+        .file-badge.target { color: var(--primary); }
+        .arrow-icon { color: var(--primary); font-size: 1.7rem; font-weight: bold; }
 
         .btn-upload {
             background: var(--primary);
@@ -210,19 +171,9 @@
             box-shadow: 0 4px 14px rgba(26, 86, 219, 0.28);
         }
 
-        .btn-upload:hover {
-            background: var(--primary-hover);
-        }
-
-        .upload-hint {
-            margin-top: 14px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        #fileInput {
-            display: none;
-        }
+        .btn-upload:hover { background: var(--primary-hover); }
+        .upload-hint { margin-top: 14px; font-size: 0.9rem; color: var(--text-muted); }
+        #fileInput { display: none; }
 
         .settings-box {
             display: none;
@@ -235,161 +186,36 @@
             text-align: right;
         }
 
-        .preview-row {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 18px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #f1f5f9;
-        }
+        .preview-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9; }
+        .preview-img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0; flex-shrink: 0; }
+        .file-info h4 { font-size: 1.05rem; margin-bottom: 4px; word-break: break-word; }
+        .file-info span { font-size: 0.9rem; color: var(--text-muted); }
 
-        .preview-img {
-            width: 84px;
-            height: 84px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-            flex-shrink: 0;
-        }
+        .quality-control { margin-bottom: 18px; }
+        .quality-control label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; }
+        .quality-control input[type="range"] { width: 100%; accent-color: var(--primary); }
 
-        .file-info h4 {
-            font-size: 1.05rem;
-            margin-bottom: 4px;
-            word-break: break-word;
-        }
+        .btn-convert { width: 100%; background: var(--success); color: #fff; border: none; padding: 14px; font-size: 1.08rem; font-weight: 700; border-radius: 10px; cursor: pointer; }
+        .status-msg { margin-top: 10px; font-size: 0.92rem; color: var(--primary); font-weight: 600; min-height: 22px; }
 
-        .file-info span {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
+        .features-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; margin-top: 28px; font-weight: 700; color: #374151; font-size: 0.95rem; }
+        .check-circle { background: var(--success); color: #fff; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; margin-left: 5px; }
 
-        .quality-control {
-            margin-bottom: 18px;
-        }
+        .ad-container { max-width: 970px; margin: 26px auto; padding: 10px; text-align: center; background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 8px; }
+        .ad-label { font-size: 0.75rem; color: #9ca3af; margin-bottom: 5px; display: block; }
+        .ad-placeholder { min-height: 90px; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 0.9rem; }
 
-        .quality-control label {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
+        .content-section { max-width: 920px; margin: 26px auto; padding: 26px 22px; background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+        .content-section h2 { color: var(--primary); margin-bottom: 12px; font-size: 1.4rem; }
+        .content-section p { color: #4b5563; margin-bottom: 12px; }
 
-        .quality-control input[type="range"] {
-            width: 100%;
-            accent-color: var(--primary);
-        }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 16px; }
+        .step-card { background: var(--bg-body); padding: 18px; border-radius: 10px; text-align: center; }
+        .step-num { background: var(--primary); color: #fff; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 8px; }
 
-        .btn-convert {
-            width: 100%;
-            background: var(--success);
-            color: #fff;
-            border: none;
-            padding: 14px;
-            font-size: 1.08rem;
-            font-weight: 700;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-
-        .status-msg {
-            margin-top: 10px;
-            font-size: 0.9rem;
-            color: var(--primary);
-            font-weight: 600;
-            min-height: 22px;
-        }
-
-        .features-strip {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 22px;
-            margin-top: 28px;
-            font-weight: 700;
-            color: #374151;
-            font-size: 0.95rem;
-        }
-
-        .check-circle {
-            background: var(--success);
-            color: #fff;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            margin-left: 5px;
-        }
-
-        .ad-container {
-            max-width: 970px;
-            margin: 26px auto;
-            padding: 10px;
-            text-align: center;
-            background: #ffffff;
-            border: 1px dashed #cbd5e1;
-            border-radius: 8px;
-        }
-
-        .ad-label {
-            font-size: 0.75rem;
-            color: #9ca3af;
-            margin-bottom: 5px;
-            display: block;
-        }
-
-        .ad-placeholder {
-            min-height: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #94a3b8;
-            font-size: 0.9rem;
-        }
-
-        .content-section {
-            max-width: 900px;
-            margin: 26px auto;
-            padding: 26px 22px;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-        }
-
-        .content-section h2 {
-            color: var(--primary);
-            margin-bottom: 12px;
-            font-size: 1.4rem;
-        }
-
-        .content-section p {
-            color: #4b5563;
-        }
-
-        footer {
-            background: #1f2937;
-            color: #d1d5db;
-            padding: 30px 20px;
-            text-align: center;
-            margin-top: 40px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            color: #9ca3af;
-            text-decoration: none;
-            font-size: 0.9rem;
-        }
+        footer { background: #1f2937; color: #d1d5db; padding: 32px 20px; text-align: center; margin-top: 40px; }
+        .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+        .footer-links a { color: #9ca3af; text-decoration: none; font-size: 0.9rem; }
 
         @media (max-width: 600px) {
             .hero-section h1 { font-size: 1.65rem; }
@@ -409,13 +235,15 @@
                 <a href="#tool">المحول</a>
                 <a href="#how-to">طريقة الاستخدام</a>
                 <a href="#privacy">الخصوصية</a>
+                <a href="#about">من نحن</a>
             </nav>
         </div>
         <div class="tabs-bar">
             <div class="tabs-container" id="tabsContainer">
-                <button type="button" class="tab-item active" data-mode="jpg">تحويل إلى JPG</button>
-                <button type="button" class="tab-item" data-mode="png">تحويل إلى PNG</button>
-                <button type="button" class="tab-item" data-mode="webp">تحويل إلى WebP</button>
+                <span class="fixed-tab">تحويل الصورة</span>
+                <button type="button" class="tab-item active" data-mode="jpg">إلى JPG</button>
+                <button type="button" class="tab-item" data-mode="png">إلى PNG</button>
+                <button type="button" class="tab-item" data-mode="webp">إلى WebP</button>
                 <button type="button" class="tab-item" data-mode="compress">ضغط الصور</button>
             </div>
         </div>
@@ -458,7 +286,7 @@
             </div>
 
             <button type="button" class="btn-convert" id="convertBtn">
-                ⬇ تحويل وتحميل الصورة
+                ⬇ تحويل وتحميل بصيغة JPG
             </button>
             <div class="status-msg" id="statusMsg"></div>
         </div>
@@ -466,75 +294,62 @@
         <div class="features-strip">
             <div><span class="check-circle">✓</span>مجاني 100%</div>
             <div><span class="check-circle">✓</span>بدون تثبيت</div>
-            <div><span class="check-circle">✓</span>يعمل داخل جهازك</div>
+            <div><span class="check-circle">✓</span>آمن وخاص (يعمل داخل جهازك)</div>
         </div>
     </main>
 
     <div class="ad-container">
         <span class="ad-label">إعلان</span>
-        <div class="ad-placeholder">مساحة إعلانية متجاوبة (Google AdSense)</div>
+        <div class="ad-placeholder">مساحة إعلانية علوية (Google AdSense)</div>
     </div>
 
     <section class="content-section" id="how-to">
-        <h2>طريقة الاستخدام</h2>
-        <p>اختر الأداة المطلوبة من الشريط العلوي (JPG، PNG، WebP، أو ضغط الصور)، ثم ارفع الصورة وحدد الجودة واضغط على زر التحميل.</p>
+        <h2>كيفية تحويل الصور إلى صيغة JPG مجاناً؟</h2>
+        <p>تُعد صيغة JPG من أكثر الصيغ انتشاراً لمشاركة الصور وتقليل حجمها مع الحفاظ على وضوح جيد.</p>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>اختر الأداة</h3>
+                <p>تبقى «تحويل الصورة» ثابتة وبجانبها اختر JPG أو PNG أو WebP أو ضغط الصور.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>ارفع الصورة</h3>
+                <p>اختر الصورة من جهازك أو اسحبها إلى المربع.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>حمّل النتيجة</h3>
+                <p>اضبط الجودة واضغط على زر التحميل.</p>
+            </div>
+        </div>
     </section>
 
     <section class="content-section" id="privacy">
-        <h2>الخصوصية</h2>
-        <p>تتم معالجة الصور محلياً داخل متصفحك ولا يتم رفعها إلى أي خادم خارجي.</p>
+        <h2>الخصوصية والأمان</h2>
+        <p>تتم معالجة الصور محلياً داخل متصفحك دون رفعها إلى أي خادم خارجي.</p>
     </section>
 
-    <footer>
+    <div class="ad-container">
+        <span class="ad-label">إعلان</span>
+        <div class="ad-placeholder">مساحة إعلانية سفلية (Google AdSense)</div>
+    </div>
+
+    <footer id="about">
         <div class="footer-links">
             <a href="#privacy">سياسة الخصوصية</a>
             <a href="#how-to">طريقة الاستخدام</a>
+            <a href="mailto:your-email@example.com">تواصل معنا</a>
         </div>
-        <p>© 2026 بيكسل كونفرت</p>
+        <p>© 2026 جميع الحقوق محفوظة لموقع بيكسل كونفرت</p>
     </footer>
 
     <script>
         const modes = {
-            jpg: {
-                title: 'تحويل إلى JPG',
-                desc: 'حوّل صورك من PNG أو WebP أو GIF إلى صيغة JPG مجاناً مباشرة من متصفحك.',
-                badge: 'JPG',
-                mime: 'image/jpeg',
-                ext: 'jpg',
-                showQuality: true,
-                fillWhite: true,
-                btnText: '⬇ تحويل وتحميل بصيغة JPG'
-            },
-            png: {
-                title: 'تحويل إلى PNG',
-                desc: 'حوّل صورك إلى صيغة PNG مع الحفاظ على الوضوح والشفافية.',
-                badge: 'PNG',
-                mime: 'image/png',
-                ext: 'png',
-                showQuality: false,
-                fillWhite: false,
-                btnText: '⬇ تحويل وتحميل بصيغة PNG'
-            },
-            webp: {
-                title: 'تحويل إلى WebP',
-                desc: 'حوّل صورك إلى صيغة WebP الحديثة لتقليل الحجم مع جودة ممتازة.',
-                badge: 'WEBP',
-                mime: 'image/webp',
-                ext: 'webp',
-                showQuality: true,
-                fillWhite: false,
-                btnText: '⬇ تحويل وتحميل بصيغة WebP'
-            },
-            compress: {
-                title: 'ضغط الصور',
-                desc: 'قلّل حجم الصورة مع الحفاظ على نفس الصيغة قدر الإمكان.',
-                badge: 'ضغط',
-                mime: null,
-                ext: null,
-                showQuality: true,
-                fillWhite: false,
-                btnText: '⬇ ضغط وتحميل الصورة'
-            }
+            jpg: { title: 'تحويل إلى JPG', desc: 'حوّل صورك إلى صيغة JPG مجاناً مباشرة من متصفحك.', badge: 'JPG', mime: 'image/jpeg', ext: 'jpg', showQuality: true, fillWhite: true, btnText: '⬇ تحويل وتحميل بصيغة JPG' },
+            png: { title: 'تحويل إلى PNG', desc: 'حوّل صورك إلى صيغة PNG مع الحفاظ على الشفافية.', badge: 'PNG', mime: 'image/png', ext: 'png', showQuality: false, fillWhite: false, btnText: '⬇ تحويل وتحميل بصيغة PNG' },
+            webp: { title: 'تحويل إلى WebP', desc: 'حوّل صورك إلى صيغة WebP لتقليل الحجم.', badge: 'WEBP', mime: 'image/webp', ext: 'webp', showQuality: true, fillWhite: false, btnText: '⬇ تحويل وتحميل بصيغة WebP' },
+            compress: { title: 'ضغط الصور', desc: 'قلّل حجم الصورة مع الحفاظ على صيغتها.', badge: 'ضغط', mime: null, ext: null, showQuality: true, fillWhite: false, btnText: '⬇ ضغط وتحميل الصورة' }
         };
 
         let currentMode = 'jpg';
@@ -572,37 +387,19 @@
             statusMsg.textContent = '';
         }
 
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => applyMode(tab.dataset.mode));
-        });
-
-        qualityRange.addEventListener('input', (e) => {
-            qualityValue.textContent = e.target.value + '%';
-        });
-
+        tabs.forEach(tab => tab.addEventListener('click', () => applyMode(tab.dataset.mode)));
+        qualityRange.addEventListener('input', (e) => { qualityValue.textContent = e.target.value + '%'; });
         uploadBtn.addEventListener('click', () => fileInput.click());
 
-        dropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropZone.classList.add('dragover');
-        });
-
-        dropZone.addEventListener('dragleave', () => {
-            dropZone.classList.remove('dragover');
-        });
-
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
         dropZone.addEventListener('drop', (e) => {
             e.preventDefault();
             dropZone.classList.remove('dragover');
-            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-                handleFile(e.dataTransfer.files[0]);
-            }
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
         });
-
         fileInput.addEventListener('change', (e) => {
-            if (e.target.files && e.target.files.length > 0) {
-                handleFile(e.target.files[0]);
-            }
+            if (e.target.files && e.target.files.length > 0) handleFile(e.target.files[0]);
         });
 
         function handleFile(file) {
@@ -613,27 +410,24 @@
             selectedFile = file;
             fileName.textContent = file.name;
             fileSize.textContent = 'الحجم الأصلي: ' + (file.size / 1024).toFixed(1) + ' KB';
-            statusMsg.textContent = '';
 
             const reader = new FileReader();
             reader.onload = (e) => {
                 previewImg.src = e.target.result;
                 originalImage = new Image();
-                originalImage.onload = () => {
-                    settingsBox.style.display = 'block';
-                };
+                originalImage.onload = () => { settingsBox.style.display = 'block'; };
                 originalImage.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
         convertBtn.addEventListener('click', () => {
+            const cfg = modes[currentMode];
             if (!selectedFile || !originalImage.naturalWidth) {
                 statusMsg.textContent = 'اختر صورة أولاً.';
                 return;
             }
 
-            const cfg = modes[currentMode];
             const canvas = document.createElement('canvas');
             canvas.width = originalImage.naturalWidth;
             canvas.height = originalImage.naturalHeight;
@@ -649,10 +443,7 @@
             const ext = cfg.ext || (mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg');
             const quality = parseInt(qualityRange.value, 10) / 100;
 
-            const dataUrl = mime === 'image/png'
-                ? canvas.toDataURL('image/png')
-                : canvas.toDataURL(mime, quality);
-
+            const dataUrl = mime === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL(mime, quality);
             const cleanName = selectedFile.name.replace(/\.[^/.]+$/, '');
             const suffix = currentMode === 'compress' ? 'compressed' : ext;
 
