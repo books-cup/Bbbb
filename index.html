@@ -206,10 +206,8 @@
             text-align: right;
         }
 
-        .preview-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9; }
-        .preview-img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0; flex-shrink: 0; }
-        .file-info h4 { font-size: 1.05rem; margin-bottom: 4px; word-break: break-word; }
-        .file-info span { font-size: 0.9rem; color: var(--text-muted); }
+        .preview-row { display: flex; align-items: center; justify-content: center; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9; }
+        .preview-img { max-width: 100%; max-height: 220px; width: auto; height: auto; object-fit: contain; border-radius: 8px; border: 1px solid #e2e8f0; }
 
         .quality-control { margin-bottom: 18px; }
         .quality-control label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; }
@@ -243,36 +241,8 @@
             justify-content: center;
             font-size: 0.85rem;
             font-weight: 800;
-            color: #111827;
+            color: #ffffff;
         }
-
-        .done-box {
-            display: none;
-            margin-top: 14px;
-            padding: 12px 16px;
-            border-radius: 10px;
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
-            font-weight: 700;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn-reset {
-            background: #fff;
-            color: #065f46;
-            border: 1px solid #10b981;
-            padding: 7px 14px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .btn-reset:hover { background: #d1fae5; }
 
         .status-msg { margin-top: 10px; font-size: 0.92rem; color: var(--primary); font-weight: 600; min-height: 22px; }
 
@@ -365,11 +335,7 @@
 
         <div class="settings-box" id="settingsBox">
             <div class="preview-row">
-                <img id="previewImg" class="preview-img" src="" alt="معاينة الصورة">
-                <div class="file-info">
-                    <h4 id="fileName">اسم الملف</h4>
-                    <span id="fileSize">الحجم: 0 KB</span>
-                </div>
+                <img id="previewImg" class="preview-img" src="" alt="">
             </div>
 
             <div class="quality-control" id="qualityBox">
@@ -387,11 +353,6 @@
             <div class="progress-wrap" id="progressWrap">
                 <div class="progress-bar" id="progressBar"></div>
                 <div class="progress-text" id="progressText">0%</div>
-            </div>
-
-            <div class="done-box" id="doneBox">
-                <span id="doneText">تم بنجاح</span>
-                <button type="button" class="btn-reset" id="resetBtn">اختيار صورة أخرى</button>
             </div>
 
             <div class="status-msg" id="statusMsg"></div>
@@ -538,17 +499,12 @@
         const progressWrap = document.getElementById('progressWrap');
         const progressBar = document.getElementById('progressBar');
         const progressText = document.getElementById('progressText');
-        const doneBox = document.getElementById('doneBox');
-        const doneText = document.getElementById('doneText');
-        const resetBtn = document.getElementById('resetBtn');
 
         const dropZone = document.getElementById('dropZone');
         const uploadBtn = document.getElementById('uploadBtn');
         const fileInput = document.getElementById('fileInput');
         const settingsBox = document.getElementById('settingsBox');
         const previewImg = document.getElementById('previewImg');
-        const fileName = document.getElementById('fileName');
-        const fileSize = document.getElementById('fileSize');
 
         function applyMode(modeKey) {
             currentMode = modeKey;
@@ -561,22 +517,12 @@
             qualityBox.style.display = cfg.showQuality ? 'block' : 'none';
             convertBtn.textContent = cfg.btnText;
             statusMsg.textContent = '';
-            doneBox.style.display = 'none';
             progressWrap.style.display = 'none';
         }
 
         tabs.forEach(tab => tab.addEventListener('click', () => applyMode(tab.dataset.mode)));
         qualityRange.addEventListener('input', (e) => { qualityValue.textContent = e.target.value + '%'; });
         uploadBtn.addEventListener('click', () => fileInput.click());
-
-        resetBtn.addEventListener('click', () => {
-            fileInput.value = '';
-            selectedFile = null;
-            settingsBox.style.display = 'none';
-            doneBox.style.display = 'none';
-            progressWrap.style.display = 'none';
-            statusMsg.textContent = '';
-        });
 
         dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
         dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
@@ -595,9 +541,6 @@
                 return;
             }
             selectedFile = file;
-            fileName.textContent = file.name;
-            fileSize.textContent = 'الحجم الأصلي: ' + (file.size / 1024).toFixed(1) + ' KB';
-            doneBox.style.display = 'none';
             progressWrap.style.display = 'none';
             statusMsg.textContent = '';
 
@@ -626,7 +569,6 @@
 
             try {
                 convertBtn.disabled = true;
-                doneBox.style.display = 'none';
                 progressWrap.style.display = 'block';
                 setProgress(35);
                 statusMsg.textContent = 'جاري التحويل...';
@@ -647,7 +589,7 @@
                 const cleanName = selectedFile.name.replace(/\.[^/.]+$/, '');
                 const outName = `${cleanName}-converted.${cfg.ext}`;
 
-                const finishDownload = (href, sizeBytes, revokeUrl) => {
+                const finishDownload = (href, revokeUrl) => {
                     const a = document.createElement('a');
                     a.href = href;
                     a.download = outName;
@@ -658,8 +600,6 @@
 
                     setProgress(100);
                     statusMsg.textContent = '';
-                    doneBox.style.display = 'flex';
-                    doneText.textContent = 'تم بنجاح';
                     convertBtn.disabled = false;
                 };
 
@@ -669,17 +609,17 @@
                             const dataUrl = cfg.mime === 'image/png'
                                 ? canvas.toDataURL('image/png')
                                 : canvas.toDataURL(cfg.mime, quality);
-                            finishDownload(dataUrl, 0, false);
+                            finishDownload(dataUrl, false);
                             return;
                         }
                         const url = URL.createObjectURL(blob);
-                        finishDownload(url, blob.size, true);
+                        finishDownload(url, true);
                     }, cfg.mime, cfg.mime === 'image/png' ? undefined : quality);
                 } else {
                     const dataUrl = cfg.mime === 'image/png'
                         ? canvas.toDataURL('image/png')
                         : canvas.toDataURL(cfg.mime, quality);
-                    finishDownload(dataUrl, 0, false);
+                    finishDownload(dataUrl, false);
                 }
             } catch (err) {
                 statusMsg.textContent = 'حدث خطأ أثناء التحويل؛ جرّب صورة أخرى.';
